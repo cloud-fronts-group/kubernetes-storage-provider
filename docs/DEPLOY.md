@@ -185,3 +185,10 @@ cfds login https://storage.cloudfronts.group               # opens the browser
 cfds whoami
 python -c "import fsspec; print(fsspec.filesystem('cfdss', host='storage.cloudfronts.group').ls('/kaggle-datasets'))"
 ```
+
+## 6. Per-application login page
+
+The sign-in page at `oidc.cloudfronts.group` can name the app that sent the user there
+(VS Code, iPhone, Python), with its logo, colour and why it is asking. The drop-in code, its
+configuration for the three clients above and the steps to add it to the provider are in
+[`auth-branding/`](../auth-branding/README.md).
