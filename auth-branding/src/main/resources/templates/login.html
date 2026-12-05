@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${branded} ? |Sign in to ${brand.name}| : 'Sign in to Cloudfronts'">Sign in</title>
+  <link rel="stylesheet" th:href="@{/branding/login.css}" href="/branding/login.css">
+</head>
+<body th:style="|--accent: ${brand.accent}|">
+<main class="card" th:classappend="${branded} ? 'branded'">
+  <header class="app">
+    <img class="app-logo" th:src="${brand.logo}" src="/branding/cloudfronts.svg" alt="">
+    <p class="eyebrow" th:if="${branded}">Sign in to continue to</p>
+    <h1 class="app-name" th:text="${brand.name}">Cloudfronts</h1>
+    <p class="purpose" th:text="${brand.purpose}">Sign in to your Cloudfronts account.</p>
+  </header>
+
+  <p class="notice error" role="alert" th:if="${error}">That email and password don't match. Try again.</p>
+  <p class="notice" role="status" th:if="${loggedOut}">You have signed out.</p>
+
+  <section class="providers" th:unless="${#lists.isEmpty(providers)}">
+    <a class="provider" th:each="p : ${providers}" th:href="@{${p.href}}" th:attr="data-provider=${p.id}">
+      <span th:text="|Continue with ${p.name}|">Continue with GitHub</span>
+    </a>
+    <p class="divider"><span>or use your Cloudfronts password</span></p>
+  </section>
+
+  <form method="post" th:action="@{/login}" action="/login">
+    <label for="username">Email or username</label>
+    <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+  </form>
+
+  <footer>
+    <p th:if="${branded}">
+      You're signing in with your <strong>Cloudfronts</strong> account.
+      <span th:text="${brand.name}">This app</span> will see your name and email.
+      <a th:if="${brand.homepage}" th:href="${brand.homepage}" href="#">Learn more</a>
+    </p>
+    <p class="client-id" th:if="${branded}">App ID: <code th:text="${clientId}">cfds-vscode</code></p>
+    <p class="by"><img src="/branding/cloudfronts.svg" th:src="@{/branding/cloudfronts.svg}" alt=""> Cloudfronts</p>
+  </footer>
+</main>
+</body>
+</html>

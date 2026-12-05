@@ -1,0 +1,73 @@
+# Per-application sign-in page for oidc.cloudfronts.group.
+# Merge the `cloudfronts.branding` block (and the login-page wiring in SecurityConfig) into the
+# existing authorization server; the client registrations below mirror docs/DEPLOY.md.
+cloudfronts:
+  branding:
+    defaults:
+      name: Cloudfronts
+      purpose: Sign in to your Cloudfronts account.
+      logo: /branding/cloudfronts.svg
+      accent: "#2563eb"
+      homepage: https://cloudfronts.group
+    clients:
+      cfds-vscode:
+        name: Data Science Storage for VS Code
+        purpose: VS Code is asking to open your notebooks, models and datasets in cloud storage.
+        logo: /branding/cfds-vscode.svg
+        accent: "#007acc"
+        homepage: https://storage.cloudfronts.group
+      cfds-ios:
+        name: Cloudfronts Files for iPhone
+        purpose: The Files app on your iPhone is asking to show your cloud storage.
+        logo: /branding/cfds-ios.svg
+        accent: "#0f766e"
+        homepage: https://storage.cloudfronts.group
+      cfds-cli:
+        name: Data Science Storage for Python
+        purpose: The cfds command on your computer is asking to read and write your cloud storage from Python, pandas and Jupyter.
+        logo: /branding/cfds-cli.svg
+        accent: "#7c3aed"
+        homepage: https://storage.cloudfronts.group
+      cfds-colab:
+        name: Data Science Storage for Colab
+        purpose: Your Colab notebook is asking to open your datasets and save results to your cloud storage.
+        logo: /branding/cfds-colab.svg
+        accent: "#e8710a"
+        homepage: https://storage.cloudfronts.group
+
+spring:
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: ${CLOUDFRONTS_ISSUER:http://localhost:9000}
+        client:
+          cfds-vscode:
+            registration:
+              client-id: cfds-vscode
+              client-name: Data Science Storage for VS Code
+              client-authentication-methods: [none]
+              authorization-grant-types: [authorization_code]
+              redirect-uris: [vscode://cloudfronts.cfds/auth, vscode-insiders://cloudfronts.cfds/auth]
+              scopes: [openid, profile, email]
+            require-proof-key: true
+          cfds-ios:
+            registration:
+              client-id: cfds-ios
+              client-name: Cloudfronts Files for iPhone
+              client-authentication-methods: [none]
+              authorization-grant-types: [authorization_code]
+              redirect-uris: ["groups.cloudfronts.datascientist:/oauth2/callback"]
+              scopes: [openid, profile, email]
+            require-proof-key: true
+          cfds-cli:
+            registration:
+              client-id: cfds-cli
+              client-name: Data Science Storage for Python
+              client-authentication-methods: [none]
+              authorization-grant-types: [authorization_code]
+              redirect-uris: [http://127.0.0.1/callback]
+              scopes: [openid, profile, email]
+            require-proof-key: true
+
+server:
+  port: 9000

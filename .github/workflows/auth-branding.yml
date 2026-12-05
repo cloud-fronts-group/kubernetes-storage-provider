@@ -1,0 +1,26 @@
+name: auth-branding
+
+on:
+  push:
+    branches: [main]
+    paths: ["auth-branding/**", ".github/workflows/auth-branding.yml"]
+  pull_request:
+    paths: ["auth-branding/**", ".github/workflows/auth-branding.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: auth-branding
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - run: mvn -B test
